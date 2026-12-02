@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APOCALYPSE EXPRESS</title>
+<meta name="description" content="멈추지 않는 열차, 끝없이 몰려오는 적들. 황폐해진 사막을 가로지르는 열차를 지키고, 살아남기 위한 전투를 시작하세요.">
+<meta property="og:title" content="APOCALYPSE EXPRESS">
+<meta property="og:description" content="멈추지 않는 열차, 끝없이 몰려오는 적들.">
+<meta property="og:image" content="images/cover.png">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root {
+    --bg: #fff4bd;          /* 연노랑 */
+    --bg-deep: #ffe58a;     /* 진한 노랑 (강조 면) */
+    --bg-soft: #fffadb;     /* 밝은 노랑 (상자 안쪽) */
+    --ink: #2b0d12;         /* 검정에 가까운 검붉은 색 */
+    --ink-soft: #5e3d40;    /* 본문 보조 글자색 */
+    --btn: #7aa9ad;         /* 채도 낮은 민트-파랑 : 버튼 전용 */
+    --btn-hover: #8cb8bb;
+    --bar-h: 72px;
+    --rail-h: 14px;
+
+    /* 픽셀 패턴 (파일 안에 직접 적은 SVG 그림, 외부 주소 아님) */
+    --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' shape-rendering='crispEdges'%3E%3Crect width='5' height='5' fill='%232b0d12'/%3E%3C/svg%3E");
+    --rivet-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='3' shape-rendering='crispEdges'%3E%3Crect width='3' height='3' fill='%235e3d40'/%3E%3C/svg%3E");
+    --rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' shape-rendering='crispEdges'%3E%3Crect width='24' height='3' fill='%232b0d12'/%3E%3Crect x='8' y='3' width='8' height='8' fill='%235e3d40'/%3E%3Crect y='11' width='24' height='3' fill='%232b0d12'/%3E%3C/svg%3E");
+    --dune-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='16' height='16' fill='%23fff4bd'/%3E%3Crect x='16' y='0' width='16' height='8' fill='%23fff4bd'/%3E%3Crect x='32' y='0' width='16' height='8' fill='%23fff4bd'/%3E%3Crect x='48' y='0' width='16' height='16' fill='%23fff4bd'/%3E%3Crect x='64' y='0' width='16' height='24' fill='%23fff4bd'/%3E%3Crect x='80' y='0' width='16' height='16' fill='%23fff4bd'/%3E%3Crect x='96' y='0' width='16' height='8' fill='%23fff4bd'/%3E%3Crect x='128' y='0' width='16' height='8' fill='%23fff4bd'/%3E%3Crect x='144' y='0' width='16' height='16' fill='%23fff4bd'/%3E%3Crect x='160' y='0' width='16' height='16' fill='%23fff4bd'/%3E%3Crect x='176' y='0' width='16' height='8' fill='%23fff4bd'/%3E%3C/svg%3E");
+    --dune-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='16' height='16' fill='%23ffe58a'/%3E%3Crect x='16' y='0' width='16' height='8' fill='%23ffe58a'/%3E%3Crect x='32' y='0' width='16' height='8' fill='%23ffe58a'/%3E%3Crect x='48' y='0' width='16' height='16' fill='%23ffe58a'/%3E%3Crect x='64' y='0' width='16' height='24' fill='%23ffe58a'/%3E%3Crect x='80' y='0' width='16' height='16' fill='%23ffe58a'/%3E%3Crect x='96' y='0' width='16' height='8' fill='%23ffe58a'/%3E%3Crect x='128' y='0' width='16' height='8' fill='%23ffe58a'/%3E%3Crect x='144' y='0' width='16' height='16' fill='%23ffe58a'/%3E%3Crect x='160' y='0' width='16' height='16' fill='%23ffe58a'/%3E%3Crect x='176' y='0' width='16' height='8' fill='%23ffe58a'/%3E%3C/svg%3E");
+    --dune-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='24' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='16' height='16' fill='%232b0d12'/%3E%3Crect x='16' y='0' width='16' height='8' fill='%232b0d12'/%3E%3Crect x='32' y='0' width='16' height='8' fill='%232b0d12'/%3E%3Crect x='48' y='0' width='16' height='16' fill='%232b0d12'/%3E%3Crect x='64' y='0' width='16' height='24' fill='%232b0d12'/%3E%3Crect x='80' y='0' width='16' height='16' fill='%232b0d12'/%3E%3Crect x='96' y='0' width='16' height='8' fill='%232b0d12'/%3E%3Crect x='128' y='0' width='16' height='8' fill='%232b0d12'/%3E%3Crect x='144' y='0' width='16' height='16' fill='%232b0d12'/%3E%3Crect x='160' y='0' width='16' height='16' fill='%232b0d12'/%3E%3Crect x='176' y='0' width='16' height='8' fill='%232b0d12'/%3E%3C/svg%3E");
+    --sand-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='5' y='7' width='3' height='3' fill='%23f3e3a2'/%3E%3Crect x='29' y='3' width='2' height='2' fill='%23f3e3a2'/%3E%3Crect x='41' y='19' width='3' height='3' fill='%23f3e3a2'/%3E%3Crect x='15' y='27' width='2' height='2' fill='%23f3e3a2'/%3E%3Crect x='33' y='37' width='3' height='3' fill='%23f3e3a2'/%3E%3Crect x='7' y='43' width='2' height='2' fill='%23f3e3a2'/%3E%3Crect x='22' y='14' width='2' height='2' fill='%23f3e3a2'/%3E%3Crect x='44' y='40' width='2' height='2' fill='%23f3e3a2'/%3E%3C/svg%3E");
+    --sand-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='5' y='7' width='3' height='3' fill='%23f3d46e'/%3E%3Crect x='29' y='3' width='2' height='2' fill='%23f3d46e'/%3E%3Crect x='41' y='19' width='3' height='3' fill='%23f3d46e'/%3E%3Crect x='15' y='27' width='2' height='2' fill='%23f3d46e'/%3E%3Crect x='33' y='37' width='3' height='3' fill='%23f3d46e'/%3E%3Crect x='7' y='43' width='2' height='2' fill='%23f3d46e'/%3E%3Crect x='22' y='14' width='2' height='2' fill='%23f3d46e'/%3E%3Crect x='44' y='40' width='2' height='2' fill='%23f3d46e'/%3E%3C/svg%3E");
+    --rust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='5' y='7' width='3' height='3' fill='%234a1c1c'/%3E%3Crect x='29' y='3' width='2' height='2' fill='%234a1c1c'/%3E%3Crect x='41' y='19' width='3' height='3' fill='%234a1c1c'/%3E%3Crect x='15' y='27' width='2' height='2' fill='%234a1c1c'/%3E%3Crect x='33' y='37' width='4' height='4' fill='%234a1c1c'/%3E%3Crect x='7' y='43' width='2' height='2' fill='%233b1418'/%3E%3Crect x='22' y='14' width='2' height='2' fill='%233b1418'/%3E%3Crect x='44' y='40' width='2' height='2' fill='%233b1418'/%3E%3Crect x='36' y='9' width='2' height='2' fill='%233b1418'/%3E%3C/svg%3E");
+    --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-snap-type: y mandatory; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* =========================================================
+     규칙 1. 모서리를 복셀 계단으로 깎기
+     --b : 테두리 두께 = 깎이는 계단 한 칸
+     --line : 테두리 색, --fill : 안쪽 색
+     바깥 모양을 한 칸, 안쪽 모양을 한 칸 깎아
+     모서리에서 테두리가 'ㄱ'자 계단으로 이어지게 합니다.
+     ========================================================= */
+  .vx {
+    --b: 4px;
+    --line: var(--ink);
+    --fill: var(--bg-soft);
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    background: var(--line);
+    clip-path: polygon(
+      var(--b) 0, calc(100% - var(--b)) 0, calc(100% - var(--b)) var(--b), 100% var(--b),
+      100% calc(100% - var(--b)), calc(100% - var(--b)) calc(100% - var(--b)), calc(100% - var(--b)) 100%,
+      var(--b) 100%, var(--b) calc(100% - var(--b)), 0 calc(100% - var(--b)), 0 var(--b), var(--b) var(--b)
+    );
+  }
+  .vx::before {
+    content: "";
+    position: absolute;
+    inset: var(--b);
+    z-index: -1;
+    background: var(--fill);
+    clip-path: polygon(
+      var(--b) 0, calc(100% - var(--b)) 0, calc(100% - var(--b)) var(--b), 100% var(--b),
+      100% calc(100% - var(--b)), calc(100% - var(--b)) calc(100% - var(--b)), calc(100% - var(--b)) 100%,
+      var(--b) 100%, var(--b) calc(100% - var(--b)), 0 calc(100% - var(--b)), 0 var(--b), var(--b) var(--b)
+    );
+  }
+
+  /* =========================================================
+     규칙 2-1. 상자 네 귀퉁이에 사각 리벳 한 칸씩
+     ========================================================= */
+  .rivet::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--b) * 2 + 4px);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      var(--rivet) left top / 5px 5px no-repeat,
+      var(--rivet) right top / 5px 5px no-repeat,
+      var(--rivet) left bottom / 5px 5px no-repeat,
+      var(--rivet) right bottom / 5px 5px no-repeat;
+  }
+
+  /* =========================================================
+     규칙 3. 섹션 경계는 복셀 모래 언덕, 배경은 모래 먼지와 녹
+     위쪽 줄 : 앞 섹션 색으로 그린 계단 모양 경계
+     아래쪽 줄 : 작은 픽셀 점 (노랑 = 모래 먼지, 검붉은 색 = 녹)
+     ========================================================= */
+  .intro    { background: var(--sand-deep) 0 0 / 48px 48px, var(--bg-deep); }
+  .overview { background: var(--dune-deep) left top / 192px 24px repeat-x, var(--sand-bg) 0 0 / 48px 48px, var(--bg); }
+  .features { background: var(--dune-bg) left top / 192px 24px repeat-x, var(--rust) 0 0 / 48px 48px, var(--ink); color: var(--bg); }
+  .shots    { background: var(--dune-ink) left top / 192px 24px repeat-x, var(--sand-bg) 0 0 / 48px 48px, var(--bg); }
+  .faq      { background: var(--dune-bg) left top / 192px 24px repeat-x, var(--sand-deep) 0 0 / 48px 48px, var(--bg-deep); }
+  .message  { background: var(--dune-deep) left top / 192px 24px repeat-x, var(--sand-bg) 0 0 / 48px 48px, var(--bg); }
+  .tuned    { background: var(--dune-bg) left top / 192px 24px repeat-x, var(--rust) 0 0 / 48px 48px, var(--ink); color: var(--bg); }
+
+  /* ---------- 공통 섹션 ---------- */
+  .panel {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    padding: 72px 6vw calc(var(--bar-h) + 48px);
+    overflow: hidden;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  .title {
+    font-size: clamp(38px, 5.4vw, 72px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+
+  .sub {
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 900;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- 1. 첫 화면 ---------- */
+  .hero {
+    padding: 0;
+    align-items: flex-end;
+    background: var(--ink) url("images/cover.png") center / cover no-repeat;
+  }
+  .hero-copy {
+    padding: 0 6vw calc(var(--bar-h) + 9vh);
+    max-width: 980px;
+  }
+  .hero h1 {
+    --b: 5px;
+    --fill: var(--bg);
+    display: inline-block;
+    font-size: clamp(46px, 9vw, 132px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    padding: 0.16em 0.26em 0.2em;
+    transform: rotate(-3deg);
+  }
+  .hero h1 span { display: block; }
+  .hero h1 span:last-child { padding-left: 0.6em; }
+  .hero .tagline {
+    --fill: var(--ink);
+    display: inline-block;
+    margin-top: 34px;
+    margin-left: 0.6em;
+    font-size: clamp(18px, 2.3vw, 28px);
+    font-weight: 900;
+    color: var(--bg);
+    padding: 10px 20px;
+    transform: rotate(1.5deg);
+  }
+
+  /* ---------- 2. 인트로 ---------- */
+  .intro h2 {
+    font-size: clamp(36px, 6.2vw, 92px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+  }
+  .intro h2 em {
+    font-style: normal;
+    display: inline-block;
+    background: var(--ink);
+    color: var(--bg-deep);
+    padding: 0 0.16em;
+    transform: rotate(-2deg);
+  }
+  .intro blockquote {
+    --fill: var(--bg);
+    display: inline-block;
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 900;
+    padding: 18px 34px;
+    transform: rotate(1.5deg);
+    margin-bottom: 30px;
+  }
+  .intro p { font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- 3. 게임 소개 ---------- */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .overview .lead p { margin-bottom: 16px; font-size: 18px; }
+  .overview .lead p:first-of-type { font-size: 21px; font-weight: 700; }
+  .overview .lead p.hashtags { margin-top: 26px; font-weight: 900; font-size: 17px; }
+
+  .info-card {
+    padding: 28px 32px 22px;
+    transform: rotate(1deg);
+  }
+  .info-card h3 { font-size: 22px; font-weight: 900; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .info-card table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .info-card th, .info-card td { text-align: left; padding: 10px 6px 12px; vertical-align: top; }
+
+  /* 규칙 2-2. 표의 줄 구분선을 리벳 점선으로 */
+  .info-card tbody tr:not(:last-child) th,
+  .info-card tbody tr:not(:last-child) td {
+    background: var(--rivet-line) left bottom / 9px 3px repeat-x;
+  }
+  .info-card thead th { font-size: 13px; letter-spacing: 0.1em; color: var(--ink-soft); border-bottom: 3px solid var(--ink); }
+  .info-card tbody th { width: 34%; font-weight: 800; }
+  .info-card tbody td { font-weight: 600; }
+
+  /* ---------- 4. 특징 ---------- */
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .feature {
+    --line: var(--bg);
+    --fill: var(--bg);
+    color: var(--ink);
+    padding: 30px 28px 34px;
+  }
+  .feature:nth-child(1) { transform: rotate(-2deg); }
+  .feature:nth-child(2) { transform: rotate(1.5deg); }
+  .feature:nth-child(3) { transform: rotate(-1deg); }
+  .feature h3 { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+  .feature p { font-size: 16px; color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- 5. 스크린샷 ---------- */
+  .shots .inner { max-width: 980px; }
+  .shots .title { margin-bottom: 24px; }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+  }
+  .shot { grid-column: span 2; }
+  .shot:nth-child(1), .shot:nth-child(2) { grid-column: span 3; }
+  .shot .frame {
+    aspect-ratio: 16 / 9;
+    padding: 18px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .shot h3 { font-size: 18px; font-weight: 900; letter-spacing: 0.04em; line-height: 1.3; }
+  .shot p { font-size: 14px; color: var(--ink-soft); font-weight: 600; line-height: 1.5; }
+
+  /* ---------- 6. FAQ ---------- */
+  .faq-wrap { max-width: 860px; }
+  .faq-list { display: grid; gap: 12px; }
+  .faq-item {
+    --fill: var(--bg);
+    padding: 14px 26px 16px;
+  }
+  .faq-item h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+  .faq-item p { font-size: 16px; color: var(--ink-soft); font-weight: 600; line-height: 1.6; }
+
+  /* ---------- 7. 개발자 메시지 ---------- */
+  .message .inner { max-width: 900px; }
+  .message blockquote {
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 900;
+    line-height: 1.45;
+    padding: 34px 40px;
+    margin-bottom: 32px;
+    transform: rotate(-1deg);
+  }
+  .message p { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+
+  /* ---------- 8. STAY TUNED ---------- */
+  .tuned .big {
+    font-size: clamp(38px, 7vw, 104px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 6px 0 24px;
+  }
+  .tuned .kr { font-size: clamp(19px, 2vw, 25px); font-weight: 800; margin-bottom: 30px; }
+  .tuned .soon {
+    display: inline-block;
+    border: 3px dashed var(--bg);
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 16px;
+    transform: rotate(-1.5deg);
+  }
+
+  /* =========================================================
+     규칙 2-3. 하단 바의 윗선을 선로로
+     위아래 두 줄의 레일 사이에 같은 간격의 침목
+     ========================================================= */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: var(--rail-h) max(4vw, 16px) 0;
+    background: var(--rail) left top / 24px var(--rail-h) repeat-x, var(--bg);
+  }
+  .bar .brand {
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn {
+    --b: 3px;
+    --fill: var(--btn);
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 24px;
+  }
+  .btn:hover { --fill: var(--btn-hover); }
+  .btn:active { transform: translateY(3px); }   /* 누르면 계단 한 칸만큼 내려앉기 */
+  .btn:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+
+  /* ---------- 태블릿 ---------- */
+  @media (max-width: 1024px) {
+    .overview-grid { gap: 36px; }
+    .feature-grid { gap: 20px; }
+  }
+
+  /* ---------- 휴대폰: 섹션 고정 해제, 길게 이어지게 ---------- */
+  @media (max-width: 768px) {
+    :root { --bar-h: 68px; }
+    html { scroll-snap-type: none; }
+    body { font-size: 16px; }
+
+    .panel {
+      min-height: 0;
+      scroll-snap-align: none;
+      scroll-snap-stop: normal;
+      padding: 72px 22px 80px;
+      display: block;
+    }
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      background-position: 30% center;
+    }
+    .hero-copy { padding: 0 22px calc(var(--bar-h) + 80px); }
+    .hero h1 { --b: 4px; }
+    .hero .tagline { margin-left: 0; }
+
+    .overview-grid { grid-template-columns: 1fr; }
+    .info-card { padding: 24px 22px 16px; }
+
+    .feature-grid { grid-template-columns: 1fr; gap: 26px; }
+
+    .shot-grid { grid-template-columns: 1fr; gap: 26px; }
+    .shot, .shot:nth-child(1), .shot:nth-child(2) { grid-column: auto; }
+
+    .faq-item h3 { font-size: 17px; }
+    .message blockquote { padding: 30px 26px; }
+
+    .tuned { padding-bottom: calc(var(--bar-h) + 80px); }
+
+    .bar .brand { font-size: 14px; }
+    .btn { font-size: 15px; padding: 9px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+  <!-- 1. 첫 화면 -->
+  <section class="panel hero" id="top" aria-label="APOCALYPSE EXPRESS">
+    <div class="hero-copy">
+      <h1 class="vx"><span>APOCALYPSE</span><span>EXPRESS</span></h1><br>
+      <p class="tagline vx">멈추지 않는 열차, 끝없이 몰려오는 적들.</p>
+    </div>
+  </section>
+
+  <!-- 2. 인트로 -->
+  <section class="panel intro" id="intro">
+    <div class="inner">
+      <h2>THE LAST TRAIN<br>IN THE <em>WASTELAND</em></h2>
+      <blockquote class="vx">멈추지 않는 열차, 끝없이 몰려오는 적들.</blockquote>
+      <p>황폐해진 사막을 가로지르는 열차를 지키고, 살아남기 위한 전투를 시작하세요.</p>
+    </div>
+  </section>
+
+  <!-- 3. 게임 소개 -->
+  <section class="panel overview" id="overview">
+    <div class="inner">
+      <h2 class="title">GAME OVERVIEW</h2>
+      <div class="overview-grid">
+        <div class="lead">
+          <h3 class="sub">게임 소개</h3>
+          <p>APOCALYPSE EXPRESS는 포스트 아포칼립스 세계관을 배경으로 한 복셀 스타일의 디펜스 어드벤처 게임입니다.</p>
+          <p>문명이 무너진 사막에서 플레이어는 열차와 함께 위험한 여정을 이어갑니다. 열차를 습격하는 적들에 맞서 싸우고, 제한된 자원을 활용해 생존해야 합니다.</p>
+          <p>적의 공격을 막아내고 열차를 지키며, 황폐한 세계에서 살아남으세요.</p>
+          <p class="hashtags">#VoxelArt　#DesertSurvival　#TrainDefense</p>
+        </div>
+        <div class="info-card vx rivet">
+          <h3>GAME INFORMATION</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">게임명</th><td>APOCALYPSE EXPRESS</td></tr>
+              <tr><th scope="row">장르</th><td>디펜스 / 어드벤처</td></tr>
+              <tr><th scope="row">세계관</th><td>포스트 아포칼립스</td></tr>
+              <tr><th scope="row">주요 배경</th><td>황폐한 사막</td></tr>
+              <tr><th scope="row">그래픽</th><td>3D 복셀 스타일</td></tr>
+              <tr><th scope="row">주요 소재</th><td>열차, 생존, 전투, 자원 관리</td></tr>
+              <tr><th scope="row">플랫폼</th><td>확인 필요</td></tr>
+              <tr><th scope="row">출시일</th><td>미정</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 게임 특징 -->
+  <section class="panel features" id="features">
+    <div class="inner">
+      <h2 class="title">GAME FEATURES</h2>
+      <div class="feature-grid">
+        <article class="feature vx rivet">
+          <h3>01. 열차를 지켜라</h3>
+          <p>열차는 생존을 위한 핵심 거점입니다. 열차 주변으로 몰려오는 적들의 공격에 대응하고 열차를 보호하세요.</p>
+        </article>
+        <article class="feature vx rivet">
+          <h3>02. 다양한 적과의 전투</h3>
+          <p>서로 다른 형태의 적들이 열차를 위협합니다. 적들의 공격에 대응하며 전투 상황을 극복하세요.</p>
+        </article>
+        <article class="feature vx rivet">
+          <h3>03. 자원을 관리하고 생존하라</h3>
+          <p>전투와 생존에 필요한 자원을 관리하세요. 포탄과 석탄 등 주요 자원을 활용해 여정을 이어가세요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 스크린샷 -->
+  <section class="panel shots" id="screenshots">
+    <div class="inner">
+      <h2 class="title">GAME SCREENSHOTS</h2>
+      <div class="shot-grid">
+        <figure class="shot">
+          <div class="frame vx rivet">[열차 주행 스크린샷 삽입]</div>
+          <h3>DESERT &amp; TRAIN</h3>
+          <p>사막을 가로지르는 열차와 황폐한 세계의 모습</p>
+        </figure>
+        <figure class="shot">
+          <div class="frame vx rivet">[적 종류 이미지 삽입]</div>
+          <h3>ENEMIES</h3>
+          <p>열차를 위협하는 다양한 적들의 모습</p>
+        </figure>
+        <figure class="shot">
+          <div class="frame vx rivet">[플레이어 캐릭터 이미지 삽입]</div>
+          <h3>PLAYER</h3>
+          <p>사막에서 생존을 이어가는 플레이어</p>
+        </figure>
+        <figure class="shot">
+          <div class="frame vx rivet">[실제 플레이 스크린샷 삽입]</div>
+          <h3>IN-GAME PLAY</h3>
+          <p>열차 전투, 적과의 교전, 게임 플레이 화면</p>
+        </figure>
+        <figure class="shot">
+          <div class="frame vx rivet">[라운드 및 자원 UI 스크린샷 삽입]</div>
+          <h3>SURVIVAL SYSTEM</h3>
+          <p>라운드 진행과 자원 상태를 확인할 수 있는 게임 화면</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="panel faq" id="faq">
+    <div class="inner faq-wrap">
+      <h2 class="title">FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item vx">
+          <h3>Q1. 어떤 장르의 게임인가요?</h3>
+          <p>디펜스와 어드벤처 요소를 결합한 게임입니다. 열차를 중심으로 적의 공격에 대응하며 생존하는 것이 핵심입니다.</p>
+        </div>
+        <div class="faq-item vx">
+          <h3>Q2. 게임의 배경은 어디인가요?</h3>
+          <p>문명이 무너진 포스트 아포칼립스 세계의 사막입니다. 황폐한 사막과 열차를 중심으로 게임이 진행됩니다.</p>
+        </div>
+        <div class="faq-item vx">
+          <h3>Q3. 게임에는 어떤 적들이 등장하나요?</h3>
+          <p>여러 종류의 적들이 등장합니다. 적들의 구체적인 능력과 공격 방식은 게임 내 설정에 따라 구분됩니다.</p>
+        </div>
+        <div class="faq-item vx">
+          <h3>Q4. 어떤 그래픽 스타일을 사용하나요?</h3>
+          <p>3D 복셀(Voxel) 스타일을 사용합니다. 블록 형태의 캐릭터와 오브젝트로 게임 세계를 표현합니다.</p>
+        </div>
+        <div class="faq-item vx">
+          <h3>Q5. 게임은 언제 출시되나요?</h3>
+          <p>출시 일정은 아직 미정입니다. 추후 개발 진행 상황에 따라 공개할 예정입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 개발자 메시지 -->
+  <section class="panel message" id="message">
+    <div class="inner">
+      <h2 class="title">DEVELOPER'S MESSAGE</h2>
+      <blockquote class="vx rivet">APOCALYPSE EXPRESS는 황폐한 사막과 열차라는 소재를 중심으로 생존과 전투의 재미를 전달하고자 기획한 게임입니다.</blockquote>
+      <p>복셀 스타일의 그래픽과 열차를 중심으로 한 디펜스 요소를 결합해 독특한 게임 경험을 만드는 것을 목표로 하고 있습니다.</p>
+      <p>앞으로도 게임의 완성도를 높이기 위해 지속적으로 발전시켜 나가겠습니다.</p>
+    </div>
+  </section>
+
+  <!-- 8. STAY TUNED -->
+  <section class="panel tuned" id="stay-tuned">
+    <div class="inner">
+      <h2 class="title">STAY TUNED</h2>
+      <p class="big">YOUR JOURNEY IS NOT OVER.</p>
+      <p class="kr">아직 끝나지 않은 사막의 여정.</p>
+      <p class="soon">[게임 플레이 영상 및 개발 소식 — 추후 공개]</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 하단 고정 바 -->
+<div class="bar">
+  <a class="brand" href="#top">APOCALYPSE EXPRESS</a>
+  <!-- 버튼 문구와 연결 주소: 여기만 바꾸면 됩니다. 예) href="mailto:hello@example.com" -->
+  <a class="btn vx" id="cta" href="#stay-tuned">STAY TUNED</a>
+</div>
+
+</body>
+</html>
